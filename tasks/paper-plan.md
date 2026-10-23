@@ -126,8 +126,13 @@ U threadu inspect_evals #1945 neko prijavljuje da endorsement traje nedeljama, z
 
 ## 7. Redosled
 
-1. Rupe 1, 2, 4, 5, 6 (Claude, bez API troška).
-2. Nacrt u ACL šablonu, sekcija po sekcija iz repoa.
+1. ~~Rupe 1, 2, 4, 5, 6 (Claude, bez API troška).~~ Urađeno 2026-10-23.
+2. ~~Nacrt u ACL šablonu, sekcija po sekcija iz repoa.~~ Prvi nacrt 2026-10-23:
+   [paper/serbeval.tex](../paper/serbeval.tex) (ACL `preprint`, ~3300 reči pre appendixa).
+   Tabele u `paper/tables/` generiše `scripts/paper_tables.py`, nijedan broj nije prekucan.
+   Sve što autor mora da odluči ili potvrdi je označeno `\todo{}` (15 mesta), npr. afilijacija,
+   ko je radio slepi baseline, ko je ubacio greške u državne pasuse, AI izjava, zahvalnica.
+   Kompajliranje: `tectonic paper/serbeval.tex` (instaliran 2026-10-23, 9 strana, bez grešaka) ili Overleaf (upload cele `paper/` fascikle, pdflatex).
 3. Ti čitaš, proveravaš brojeve, prepisuješ gde ne zvuči kao ti.
 4. Rupa 3 (drugi anotator), ako je izvodljivo.
 5. Endorser sa nacrtom, pa submission.
