@@ -12,23 +12,30 @@ Rationale for every decision: [DECISIONS.md](../DECISIONS.md). Current state: [H
 - [x] Replied to Aleksa on LinkedIn
 - [x] Follow-up for Aleksa: open-weights + reasoning charts posted
 
-## Next — serbeval v2 (plan: tasks/v2-plan.md)
+## Done — serbeval v2 (2026-10-17 → 23)
 
-- [ ] Draft first 50 format-A passages (5–7 sentences, 4–6 errors, ~30% Cyrillic, ~25% clean); every gold cites Pravopis 2010 tačka/page
-- [ ] Error inventory = usage-vs-norm traps (ekspres/kontakt/džez apart, vikend-kuća, na brzinu, bilo gde, usput/uz put, naučnofantastični, hteo – ne hteo, greška) + over-correction traps (do kasno, nijedan, ni s kim)
-- [ ] Maintainer writes ≥ half of the passages (Claude-written text may favour Opus); verify all in the HTML sheet
-- [ ] Automatic rečnik lookup for each gold (OCR of Pravopis 2010 stays local, never committed)
-- [ ] Panel-based selection + 20% random slice; then v2 board on 30 models (~$2–3), chart, post
+- [x] 50 drafted + 40 official-text passages (ZASP art. 6), every gold cited to Pravopis 2010; review page tasks/v2-pregled.html
+- [x] External review package checked (tasks/predaja-provera.md); scoring fix adopted; 76-passage evaluation set verified by the maintainer
+- [x] First run, 19 models (results/v2/LEADERBOARD.md): Opus 89% errors / 74% passages, GPT-6 Sol 86/72, DeepSeek V4 Pro 75/61
+- [x] Chart (errors fixed + passages exact + v1.2), "where models fail" table (ρ = 0.996 without ekspres/kontakt/džez), README section, HF config srb_v2_passages
+- [x] LinkedIn v2 post + comment to Aleksa drafted
+
+## Next — serbeval v2 follow-ups
+
+- [ ] Variants on the same 76 passages: detect-only and under-pressure (plan in tasks/v2-plan.md); pilot ~$0.30–0.50, needs a new OpenRouter key
+- [ ] Short arXiv paper: v1 saturation → errata (frontier misses were mostly ours) → v2 passages, two metrics, usage-vs-norm finding
+- [ ] More v2 passages (plan target ~150), maintainer writes some to test Claude-author bias; Command A+ re-run if its API stops returning empties
+- [ ] v3 (later): hidden errors inside another task (summarise / reply / translate)
 
 ## Open — lm-evaluation-harness PR
 
-- [ ] Sign the CLA on EleutherAI/lm-evaluation-harness#4400 (CLAassistant comment)
+- [x] CLA signed on EleutherAI/lm-evaluation-harness#4400
 - [ ] Watch for maintainer review / CI approval; address comments in the fork branch `add-serbeval`
-- [ ] PR reads the HF dataset, now v1.2 (351 items): update any 355-item / v1 numbers in the PR text
+- [ ] PR reads the HF dataset, now v1.2 (351 items) + v2 config: update any 355-item / v1 numbers in the PR text
 
 ## Open — maintainer
 
-- [ ] **Revoke keys**: Kie, and the OpenRouter keys pasted in chat (2026-10-12 and 2026-10-16; the latter expires 2026-10-17 12:02 CEST)
+- [x] Keys pasted in chat (Kie; OpenRouter 2026-10-12, -16, -22) no longer work (confirmed 2026-10-30)
 - [ ] Visually check the OCR'd Pravopis pages the golds cite (str. 87, 280, 311–312, 349, 497, 502)
 - [ ] Delete local branch `backup/before-coauthor-rewrite` once happy with the rewritten history
 - [ ] Judge the remaining review-queue items: standard-0003 („da se ponesu“), idiomi-b-0008 (luk jeo), cloze-ud-0027 (date in parentheses)
