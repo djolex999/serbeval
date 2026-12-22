@@ -139,6 +139,17 @@ def test_omit_mode_sends_no_thinking_parameter() -> None:
     assert "thinking" not in payload
 
 
+@pytest.mark.parametrize("model", [
+    "claude-opus-5-6", "claude-sonnet-5-6", "claude-sonnet-5-5", "claude-fable-5-2",
+    "claude-mythos-5-2", "claude-mythos-preview",
+])
+def test_every_model_that_rejects_disabled_thinking_fails_at_startup(model: str) -> None:
+    from serbeval.lm_eval_anthropic import check_thinking_config
+
+    with pytest.raises(ValueError, match="thinking=omit"):
+        check_thinking_config(model, "off")
+
+
 def test_thinking_off_on_a_model_that_forbids_it_fails_fast_with_guidance() -> None:
     # A clear error at startup beats 1102 identical 400s halfway through a paid run.
     from serbeval.lm_eval_anthropic import check_thinking_config

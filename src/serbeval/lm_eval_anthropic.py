@@ -19,7 +19,7 @@ its whole budget reasoning and return nothing, scoring as `unparsed` across the 
 Pass `thinking=adaptive` (usually with `effort=low`) to measure the model as it behaves
 in normal use; comparing the two settings on the same items is itself worth doing.
 
-**Some models cannot turn thinking off.** Claude Opus 5.5 and the Fable/Mythos line answer
+**Some models cannot turn thinking off.** Opus and Sonnet from 5.5 on, Fable and Mythos answer
 `thinking: {"type": "disabled"}` with a 400 at every effort level. For those, pass
 `thinking=omit` (the parameter is left out and the model thinks adaptively) and steer cost
 with `effort=low`. Asking for `thinking=off` on one of them fails at startup rather than
@@ -45,14 +45,21 @@ THINKING_MODES = ("off", "adaptive", "omit")
 # Floor on max_tokens whenever the model thinks. The tasks cap generation at 24-32
 # tokens — enough for a bare answer, nowhere near enough for reasoning plus an answer.
 THINKING_MIN_TOKENS = 2048
-# Models that reject `thinking: {"type": "disabled"}` outright, at every effort level.
+# Models that reject `thinking: {"type": "disabled"}` outright, at every effort level
+# (platform.claude.com, "Thinking configuration", checked 2026-12-23).
 _THINKING_ALWAYS_ON = frozenset(
     {
         "claude-opus-5-5",
+        "claude-opus-5-6",
+        "claude-sonnet-5-5",
+        "claude-sonnet-5-6",
         "claude-fable-5",
         "claude-fable-5-1",
+        "claude-fable-5-2",
+        "claude-mythos-preview",
         "claude-mythos-5",
         "claude-mythos-5-1",
+        "claude-mythos-5-2",
     }
 )
 
