@@ -1,0 +1,155 @@
+{
+ "date": "2026-12-26",
+ "models": {
+  "anthropic_claude-haiku-5.5": {
+   "in": 0.1,
+   "out": 0.5,
+   "provider": "Claude Platform on AWS"
+  },
+  "anthropic_claude-opus-5.5": {
+   "in": 4.0,
+   "out": 20.0,
+   "provider": "Claude Platform on AWS"
+  },
+  "anthropic_claude-sonnet-5.5": {
+   "in": 2.0,
+   "out": 10.0,
+   "provider": "Claude Platform on AWS"
+  },
+  "cohere_command-a-plus": {
+   "in": 0.3,
+   "out": 1.5,
+   "provider": "Cohere"
+  },
+  "deepseek_deepseek-v3.2": {
+   "in": 0.28,
+   "out": 0.42,
+   "provider": "Baidu"
+  },
+  "deepseek_deepseek-v4-pro": {
+   "in": 0.89,
+   "out": 1.5069,
+   "provider": null
+  },
+  "deepseek_deepseek-v4.1-flash": {
+   "in": 0.05,
+   "out": 0.24,
+   "provider": null
+  },
+  "google_gemini-3.5-flash-lite": {
+   "in": 0.3,
+   "out": 2.5,
+   "provider": "Google"
+  },
+  "google_gemini-3.8-flash": {
+   "in": 0.75,
+   "out": 3.75,
+   "provider": "Google AI Studio"
+  },
+  "google_gemma-3-12b-it": {
+   "in": 0.05,
+   "out": 0.15,
+   "provider": "DeepInfra"
+  },
+  "google_gemma-4-31b-it": {
+   "in": 0.14,
+   "out": 0.4,
+   "provider": "Crusoe"
+  },
+  "meta-llama_llama-3.1-8b-instruct": {
+   "in": 0.22,
+   "out": 0.22,
+   "provider": "CoreWeave"
+  },
+  "meta-llama_llama-3.3-70b-instruct": {
+   "in": 0.71,
+   "out": 0.71,
+   "provider": "CoreWeave"
+  },
+  "minimax_minimax-m3": {
+   "in": 0.3,
+   "out": 1.2,
+   "provider": "Minimax"
+  },
+  "mistralai_mistral-large-4-0": {
+   "in": 0.7,
+   "out": 2.1,
+   "provider": "Mistral"
+  },
+  "mistralai_mistral-nemo": {
+   "in": 0.028,
+   "out": 0.03,
+   "provider": "Io Net"
+  },
+  "moonshotai_kimi-k3": {
+   "in": 3.0,
+   "out": 15.0,
+   "provider": "Moonshot AI"
+  },
+  "nvidia_nemotron-3-ultra-550b-a55b": {
+   "in": 0.5,
+   "out": 2.2,
+   "provider": "DeepInfra"
+  },
+  "nvidia_nemotron-3.5-lightning": {
+   "in": 0.06,
+   "out": 0.16,
+   "provider": "DeepInfra"
+  },
+  "openai_gpt-5-mini": {
+   "in": 0.25,
+   "out": 2.0,
+   "provider": null
+  },
+  "openai_gpt-5.6-luna": {
+   "in": 0.2,
+   "out": 1.2,
+   "provider": "OpenAI"
+  },
+  "openai_gpt-5.6-sol": {
+   "in": 5.0,
+   "out": 30.0,
+   "provider": "OpenAI"
+  },
+  "openai_gpt-6-luna": {
+   "in": 0.1,
+   "out": 0.5,
+   "provider": "OpenAI"
+  },
+  "openai_gpt-6-sol": {
+   "in": 2.0,
+   "out": 10.0,
+   "provider": "OpenAI"
+  },
+  "openai_gpt-6.1-sol": {
+   "in": 2.0,
+   "out": 10.0,
+   "provider": "OpenAI"
+  },
+  "qwen_qwen3-235b-a22b-2507": {
+   "in": 0.14,
+   "out": 0.8,
+   "provider": "Parasail"
+  },
+  "qwen_qwen3.5-9b": {
+   "in": 0.1,
+   "out": 0.15,
+   "provider": "DeepInfra"
+  },
+  "qwen_qwen3.6-27b": {
+   "in": 0.45,
+   "out": 2.7,
+   "provider": "Alibaba"
+  },
+  "x-ai_grok-4.7": {
+   "in": 2.0,
+   "out": 6.0,
+   "provider": "xAI"
+  },
+  "z-ai_glm-5.3": {
+   "in": 0.7,
+   "out": 1.9,
+   "provider": "SiliconFlow"
+  }
+ }
+}

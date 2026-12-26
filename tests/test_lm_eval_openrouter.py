@@ -202,7 +202,7 @@ def test_no_stop_sequence_while_the_model_may_think(effort: str) -> None:
     assert "stop" not in body
 
 
-@pytest.mark.parametrize(("effort", "floor"), [("low", 2048), ("medium", 8192), ("high", 16384)])
+@pytest.mark.parametrize(("effort", "floor"), [("low", 8192), ("medium", 8192), ("high", 16384)])
 def test_deeper_reasoning_gets_a_larger_token_floor(effort: str, floor: int) -> None:
     # minimax-m3 thought for 8189 tokens on one item at medium; a 2048 floor cut it to "".
     body = build_openrouter_payload(messages=MESSAGES, model="m", max_tokens=24, stop=[],

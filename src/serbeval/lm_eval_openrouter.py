@@ -10,7 +10,7 @@ open-weights models OpenRouter may route to a provider serving a quantized build
 Reasoning is OFF by default (`reasoning=none`): a thinking model given the 24-token
 cloze budget spends it all thinking and answers nothing (qwen3 did exactly that through
 Ollama). Models that cannot turn it off take `reasoning=low` (or `omit`), and then get
-a 2048-token floor so an answer still fits after the thinking.
+a token floor so an answer still fits after the thinking.
 
 Credentials come only from OPENROUTER_API_KEY. The parent class reads OPENAI_API_KEY,
 and a first-party key has no business being sent to a router.
@@ -32,8 +32,9 @@ __all__ = ["OpenRouterChat", "build_openrouter_payload", "openrouter_api_key", "
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 REASONING = ("none", "minimal", "low", "medium", "high", "xhigh", "omit")
 THINKING_FLOOR = 2048
-# Deeper efforts think longer: minimax-m3 used 8189 tokens on one item at medium.
-_EFFORT_FLOOR = {"medium": 8192, "high": 16384, "xhigh": 32768}
+# Deeper efforts think longer: minimax-m3 used 8189 tokens on one item at medium. At low, 2048
+# cut off 17 of its answers and 9 of command-a-plus's v2 passages.
+_EFFORT_FLOOR = {"low": 8192, "medium": 8192, "high": 16384, "xhigh": 32768}
 _FATAL = frozenset({401, 402, 403})
 
 log = logging.getLogger(__name__)
